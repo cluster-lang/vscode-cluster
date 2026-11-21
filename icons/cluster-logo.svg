@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Vibrant gradient to stand out in both Light and Dark modes -->
+    <linearGradient id="cl-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#3A7BD5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Letter C -->
+  <path d="M 125,90 
+           A 45,45 0 1,0 125,166" 
+        fill="none" 
+        stroke="url(#cl-gradient)" 
+        stroke-width="32" 
+        stroke-linecap="round"/>
+  
+  <!-- Letter L -->
+  <path d="M 160,75 
+           L 160,166 
+           L 205,166" 
+        fill="none" 
+        stroke="url(#cl-gradient)" 
+        stroke-width="32" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+</svg>

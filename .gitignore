@@ -1,0 +1,10 @@
+# Build & package outputs
+*.vsix
+node_modules/
+dist/
+out/
+
+# Cache & logs
+.cl_cache/
+*.log
+.DS_Store

@@ -1,0 +1,66 @@
+{
+  "name": "vscode-cluster",
+  "displayName": "Cluster Language Support",
+  "description": "Official syntax highlighting, grammar, and language configuration for the Cluster Programming Language (.cl, .zk, .cld)",
+  "version": "1.0.0",
+  "publisher": "cluster-lang",
+  "author": "Mohammad Zaid <zk-mohammad@proton.me>",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cluster-lang/vscode-cluster.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cluster-lang/vscode-cluster/issues"
+  },
+  "homepage": "https://github.com/cluster-lang/vscode-cluster",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "icon": "icons/cluster-logo.png",
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "cluster",
+    "systems",
+    "compiler",
+    "syntax",
+    "highlighting",
+    "pure"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "cluster",
+        "aliases": [
+          "Cluster",
+          "cluster",
+          "zk"
+        ],
+        "extensions": [
+          ".cl",
+          ".zk",
+          ".cld",
+          ".clc",
+          ".cls",
+          ".clb",
+          ".clw"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/cluster-logo.svg",
+          "dark": "./icons/cluster-logo.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cluster",
+        "scopeName": "source.cluster",
+        "path": "./syntaxes/cluster.tmLanguage.json"
+      }
+    ]
+  }
+}

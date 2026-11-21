@@ -1,0 +1,177 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Cluster",
+    "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#constants" },
+        { "include": "#declarations" },
+        { "include": "#keywords" },
+        { "include": "#types" },
+        { "include": "#builtins" },
+        { "include": "#operators" },
+        { "include": "#numbers" }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.double-slash.cluster",
+                    "match": "//.*$"
+                },
+                {
+                    "name": "comment.line.number-sign.cluster",
+                    "match": "#.*$"
+                }
+            ]
+        },
+        "strings": {
+            "name": "string.quoted.double.cluster",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.cluster",
+                    "match": "\\\\."
+                },
+                {
+                    "name": "variable.interpolation.cluster",
+                    "match": "\\$\\{[^\\}]+\\}"
+                }
+            ]
+        },
+        "constants": {
+            "patterns": [
+                {
+                    "name": "constant.language.boolean.cluster",
+                    "match": "\\b(true|false)\\b"
+                },
+                {
+                    "name": "constant.language.null.cluster",
+                    "match": "\\b(null|none)\\b"
+                }
+            ]
+        },
+        "declarations": {
+            "patterns": [
+                {
+                    "match": "\\b(fn)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "keyword.declaration.function.cluster" },
+                        "2": { "name": "entity.name.function.cluster" }
+                    }
+                },
+                {
+                    "match": "\\b(model|struct|class)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "keyword.declaration.model.cluster" },
+                        "2": { "name": "entity.name.type.class.cluster" }
+                    }
+                },
+                {
+                    "match": "\\b(enum|int_enum)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "keyword.declaration.enum.cluster" },
+                        "2": { "name": "entity.name.type.enum.cluster" }
+                    }
+                },
+                {
+                    "match": "\\b(trait|interface)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+                    "captures": {
+                        "1": { "name": "keyword.declaration.trait.cluster" },
+                        "2": { "name": "entity.name.type.interface.cluster" }
+                    }
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.cluster",
+                    "match": "\\b(if|elif|else|while|for|in|break|continue|return|yield|match|case|default)\\b"
+                },
+                {
+                    "name": "keyword.control.concurrency.cluster",
+                    "match": "\\b(spawn|channel|select|async|await)\\b"
+                },
+                {
+                    "name": "keyword.control.error.cluster",
+                    "match": "\\b(try|except|finally|raise|defer)\\b"
+                },
+                {
+                    "name": "keyword.control.import.cluster",
+                    "match": "\\b(import|from|as)\\b"
+                },
+                {
+                    "name": "keyword.declaration.cluster",
+                    "match": "\\b(const|fixed|fix|let|mut|var|owned|borrow|weak|final|override|noexcept|unsafe|asm|cpp_inject|extern|c_include|link)\\b"
+                },
+                {
+                    "name": "keyword.operator.logical.cluster",
+                    "match": "\\b(and|or|not|is)\\b"
+                }
+            ]
+        },
+        "types": {
+            "patterns": [
+                {
+                    "name": "entity.name.type.primitive.cluster",
+                    "match": "\\b(int|float|string|bool|void|ptr|char|byte)\\b"
+                },
+                {
+                    "name": "entity.name.type.collection.cluster",
+                    "match": "\\b(vector|Tensor|channel|Result|Option|DB)\\b"
+                }
+            ]
+        },
+        "builtins": {
+            "patterns": [
+                {
+                    "name": "support.function.builtin.cluster",
+                    "match": "\\b(println|put|assert|len|str|to_string|to_text|char_at|byte_at|chr|ord|substring|string_length|string_contains|vec_push|vec_pop|list_push|list_pop|list_size|file_open|file_seek|file_write_byte|file_close|system|getenv)\\b"
+                }
+            ]
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.assignment.cluster",
+                    "match": "(:=|\\?\\?=|\\+=|-=|\\*=|/=|%=|@=|<<=|>>=)"
+                },
+                {
+                    "name": "keyword.operator.navigation.cluster",
+                    "match": "(->|=>|::|\\?\\.|\\?\\?|\\?:)"
+                },
+                {
+                    "name": "keyword.operator.comparison.cluster",
+                    "match": "(==|!=|<=|>=|<|>)"
+                },
+                {
+                    "name": "keyword.operator.arithmetic.cluster",
+                    "match": "(\\+|-|\\*|/|%|@|\\*\\*|//)"
+                },
+                {
+                    "name": "keyword.operator.bitwise.cluster",
+                    "match": "(&|\\||\\^|~|<<|>>)"
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.hex.cluster",
+                    "match": "\\b0x[0-9a-fA-F]+\\b"
+                },
+                {
+                    "name": "constant.numeric.float.cluster",
+                    "match": "\\b\\d+\\.\\d+\\b"
+                },
+                {
+                    "name": "constant.numeric.decimal.cluster",
+                    "match": "\\b\\d+\\b"
+                }
+            ]
+        }
+    },
+    "scopeName": "source.cluster"
+}
